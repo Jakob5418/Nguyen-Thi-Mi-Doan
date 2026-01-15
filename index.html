@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng chống ma túy</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background-image:url("https://images.pexels.com/photos/4098224/pexels-photo-4098224.jpeg");
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+/* LỚP PHỦ */
+.overlay{
+    background:rgba(0,0,0,0.7);
+    min-height:100vh;
+}
+
+/* MENU */
+nav{
+    background:#111;
+    color:#fff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    margin:0;
+    color:#4caf50;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    color:white;
+    padding:60px 20px 30px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+/* GIỚI THIỆU */
+.about{
+    max-width:900px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* CARD */
+.main{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:300px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.card h3{
+    color:#2e7d32;
+}
+
+button{
+    margin-top:10px;
+    padding:8px 20px;
+    border:none;
+    border-radius:20px;
+    background:#4caf50;
+    color:white;
+    cursor:pointer;
+}
+
+/* KHUNG CHI TIẾT */
+#detail{
+    max-width:900px;
+    margin:30px auto;
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:15px;
+    display:none;
+}
+
+#detail img{
+    width:100%;
+    border-radius:15px;
+    margin:15px 0;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<nav>
+    <h2>PHÒNG CHỐNG MA TÚY</h2>
+    <div>
+        <a href="#">Trang chủ</a>
+        <a href="#detail">Chi tiết</a>
+    </div>
+</nav>
+
+<header>
+    <h1>PHÒNG CHỐNG MA TÚY</h1>
+    <p>Nói không với ma túy – Bảo vệ sức khỏe và tương lai</p>
+</header>
+
+<div class="about">
+    <h2>Thực trạng</h2>
+    <p>
+        Ma túy là hiểm họa của xã hội, gây nghiện, phá hủy sức khỏe,
+        làm suy giảm trí nhớ và gây ra nhiều hệ lụy nghiêm trọng
+        đối với gia đình và cộng đồng.
+    </p>
+</div>
+
+<div class="main">
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/4098224/pexels-photo-4098224.jpeg">
+        <div class="card-content">
+            <h3>Ma túy là gì?</h3>
+            <p>Các chất gây nghiện nguy hiểm.</p>
+            <button onclick="showDetail('matuy')">Xem chi tiết</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/5726846/pexels-photo-5726846.jpeg">
+        <div class="card-content">
+            <h3>Tác hại</h3>
+            <p>Ảnh hưởng nghiêm trọng đến cơ thể.</p>
+            <button onclick="showDetail('tac-hai')">Xem chi tiết</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/5212695/pexels-photo-5212695.jpeg">
+        <div class="card-content">
+            <h3>Phòng tránh</h3>
+            <p>Sống lành mạnh – tránh xa ma túy.</p>
+            <button onclick="showDetail('phong-tranh')">Xem chi tiết</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- KHUNG CHI TIẾT -->
+<div id="detail"></div>
+
+<footer>
+    <p>🌿 Website tuyên truyền phòng chống ma túy</p>
+    <p>Nguyễn Thị Mỹ Doan – Lớp 12 – Môn Tin học</p>
+</footer>
+
+</div>
+
+<script>
+function showDetail(type){
+    var detail = document.getElementById("detail");
+    detail.style.display = "block";
+
+    if(type === "matuy"){
+        detail.innerHTML = `
+        <h2>Ma túy là gì?</h2>
+        <img src="https://images.pexels.com/photos/4098224/pexels-photo-4098224.jpeg">
+        <p>
+            Ma túy là các chất gây nghiện, tác động trực tiếp lên hệ thần kinh,
+            làm người sử dụng lệ thuộc về thể chất và tinh thần.
+        </p>
+        <ul>
+            <li>Gây nghiện nhanh</li>
+            <li>Làm suy giảm trí nhớ</li>
+            <li>Gây rối loạn hành vi</li>
+        </ul>
+        `;
+    }
+
+    if(type === "tac-hai"){
+        detail.innerHTML = `
+        <h2>Tác hại của ma túy</h2>
+        <img src="https://images.pexels.com/photos/5726846/pexels-photo-5726846.jpeg">
+        <ul>
+            <li>Hủy hoại sức khỏe</li>
+            <li>Dễ mắc bệnh nguy hiểm</li>
+            <li>Ảnh hưởng học tập và tương lai</li>
+            <li>Gia tăng tội phạm</li>
+        </ul>
+        `;
+    }
+
+    if(type === "phong-tranh"){
+        detail.innerHTML = `
+        <h2>Cách phòng tránh ma túy</h2>
+        <img src="https://images.pexels.com/photos/5212695/pexels-photo-5212695.jpeg">
+        <ol>
+            <li>Không thử dù chỉ một lần</li>
+            <li>Tránh xa môi trường xấu</li>
+            <li>Tham gia hoạt động lành mạnh</li>
+            <li>Báo cho người lớn khi phát hiện nguy cơ</li>
+        </ol>
+        `;
+    }
+
+    window.location.href = "#detail";
+}
+</script>
+
+</body>
+</html>
